@@ -1,0 +1,31 @@
+name: mlops # Уберите кириллицу по пути сохранения, иначе docker будет ругаться
+
+services:
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile.train
+    env_file:
+      - .env
+    environment:
+      MODEL_PATH: /models/model.pkl
+      TARGET_COLUMN: ${TARGET_COLUMN:-price}
+    volumes:
+      - model_data:/models
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      MODEL_PATH: /models/model.pkl
+    volumes:
+      - model_data:/models:ro
+    ports:
+      - "8000:8000"
+    depends_on:
+      train:
+        condition: service_completed_successfully
+
+volumes:
+  model_data:
