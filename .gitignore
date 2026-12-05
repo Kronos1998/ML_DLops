@@ -1,15 +1,48 @@
-# локальная копия данных
-data/
 
-# ключи доступа
+# Secrets
+.env
+.env.*
+!.env.example
 secretkeys.py
+.streamlit/secrets.toml
 
-# чекпоинты Jupyter
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
 .ipynb_checkpoints/
 
-# кэш Python
-__pycache__/
+# Data
+data/
 
-# Streamlit
-.streamlit/secrets.toml
+# Model artifacts
+artifacts/
+models/
+*.pkl
+*.joblib
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+*.tmp
 
