@@ -191,3 +191,14 @@ docker compose -p mlops down
 -   Локальные данные, виртуальные окружения и артефакты обучения исключаются через `.gitignore`.
 -   `model.pkl` создаётся при обучении и не обязан храниться в Git.
 -   Docker-образы содержат код и зависимости, а параметры S3 передаются извне.
+
+## ДЗ2 — эксперименты, тесты, CI и анализ прогнозов
+
+Установите обновлённые зависимости: `python -m pip install -r requirements.txt`.
+
+- `notebooks/04_mlflow.ipynb`: два эксперимента на одном train/test split, MAE/RMSE/R², сохранение Pipeline и CSV прогнозов. Запустите все ячейки с рабочим `.env`. Результаты сравнения сохраните в ноутбуке перед коммитом. База MLflow и модели остаются локально.
+- `tests/`: тесты чтения S3 через mock, подготовки, преобразований, сериализации и FastAPI. Запуск из корня: `python -m pytest -v`.
+- `.github/workflows/tests.yml`: CI при push и pull_request, Python 3.11, без S3 и Docker.
+- `app.py`: запуск `streamlit run app.py`. Загрузите `artifacts/predictions/baseline.csv` и `new.csv` после MLflow либо демонстрационные CSV из `examples/` (искусственные данные, не результаты обучения). Столбец `prediction`. Гистограмма с общими интервалами и boxplot сравнивают распределения. Изменение распределения само по себе не доказывает ухудшение качества.
+
+Публикация: отдельные ветки `feature/tests`, `feature/ci`, `feature/mlflow`, `feature/streamlit`, каждая от обновлённой main, с PR и merge. Не публикуйте `.env`, модели и локальную базу MLflow.
